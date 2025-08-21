@@ -26,11 +26,14 @@ cd /path/to/your/project
 # 가상환경 생성 (이미 설치된 상태에선 필요없음.)
 python3 -m venv uv
 
+# 이미 설치된 상태에선
+uv venv venv
+
 # 활성화 (Mac/Linux)
 source uv/bin/activate
 
 # 필수 lib 설치
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 
 # Windows
 uv\Scripts\activate
@@ -41,10 +44,11 @@ uv\Scripts\activate
 ```bash
 #  (Mac/Linux)
 pyinstaller --onefile --windowed --name "YoutubeDownloader" main.py
+chmod -x dist/YoutubeDownloader
 ```
 
 ```bash
 # Windows
 pyinstaller --onefile --windowed --name "YoutubeDownloader" main.py
-chmod -x dist/YoutubeDownloader
+
 ```
